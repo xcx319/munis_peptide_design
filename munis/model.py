@@ -245,7 +245,7 @@ class EnsembleMunisModel(nn.Module):
         super().__init__()
         models = []
         for checkpoint in checkpoints:
-            model = MunisModel.load_from_checkpoint(checkpoint)
+            model = MunisModel.load_from_checkpoint(checkpoint, map_location=torch.device('cpu'), strict=False)
             models.append(model)
         self.models = nn.ModuleList(models)
         self.feats_dim = models[0].feats_dim
